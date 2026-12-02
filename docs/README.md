@@ -23,7 +23,7 @@ Full plan — all 54 lessons with concept + what you build: **[ROADMAP.md](ROADM
 | 02 | [Request lifecycle](lesson-02-request-lifecycle.md) | ✅ |
 | 03 | [Routes](lesson-03-routes.md) | ✅ |
 | 04 | [Controllers](lesson-04-controllers.md) | ✅ |
-| 05 | Blade layouts & components | ⏳ next |
+| 05 | [Blade layouts & components](lesson-05-blade.md) | 🟡 in progress |
 
 ## Curriculum (short — details in [ROADMAP.md](ROADMAP.md))
 

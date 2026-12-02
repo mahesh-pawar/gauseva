@@ -26,7 +26,7 @@ Route::get('orders/{id}', function (int $id) {
 Route::redirect('/home', '/');
 
 Route::prefix('admin')->name('admin.')->group(function () {
-    Route::get('/dashboard', fn () => 'Admin Dashboard')->name('dashboard');
+    Route::view('/dashboard', 'admin.dashboard')->name('dashboard');
     Route::resource('cows', AdminCowController::class);
 });
 
