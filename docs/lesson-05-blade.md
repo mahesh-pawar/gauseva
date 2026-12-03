@@ -1,6 +1,6 @@
 # Lesson 05 — Blade Layouts & Components
 
-**Status:** 🟡 Tasks 1–8 ✅ — questions pending (started 2026-11-22)
+**Status:** ✅ Done (2026-12-03)
 
 ## What I built
 
@@ -266,12 +266,26 @@ git diff
 
 ---
 
-## Questions (answer at the end)
+## Questions & answers
 
-1. What is the difference between `{{ $x }}` and `{!! $x !!}`? When is `{!! !!}` dangerous?
-2. Why is it `:title="$cow['name']"` with a colon, but `title="About"` without?
-3. In `<x-layout>`, where does `$slot` get its value from?
-4. Which CI4 view feature does `@extends` / `@section` / `@yield` match — and why does modern Laravel prefer components?
+**1. Difference between `{{ $x }}` and `{!! $x !!}`? When is `{!! !!}` dangerous?**
+My answer: `{{ }}` prints a variable and escapes it (half right — missed the other half).
+- `{{ $x }}` prints **and escapes** (`htmlspecialchars`, = CI4 `esc()`): `<script>` → `&lt;script&gt;`, shown as text.
+- `{!! $x !!}` prints **raw** (= CI4 `<?= $x ?>`): the browser runs any HTML/JS → **XSS** (Task 5: the alert ran).
+- Rule: `{{ }}` by default; `{!! !!}` only for HTML your own code generated — never user input.
+
+**2. Why `:title="$cow['name']"` with a colon but `title="About"` without?**
+My answer: "like if/else — show value or default" ❌ — that's `@props(['title' => 'GauSeva'])`, not the colon.
+- No colon → plain **string**, exactly as typed. Colon → **PHP expression**, evaluated, result passed.
+- `title="$cow['name']"` without colon would literally show `$cow['name']`.
+- `active="request()->routeIs('about')"` without colon = non-empty string = always true → every link bold.
+
+**3. Where does `$slot` get its value?**
+Everything written **between** `<x-layout>` and `</x-layout>`. The component prints it with `{{ $slot }}`. Same for `<x-nav-link>Our Cows</x-nav-link>` → `$slot` = `Our Cows`. CI4: like `section('content')`, but unnamed and automatic.
+
+**4. Which CI4 feature do `@extends` / `@section` / `@yield` match? Why components?**
+CI4 view layouts: `extend()` = `@extends`, `section()…endSection()` = `@section…@endsection`, `renderSection()` = `@yield`.
+Components preferred because: (1) they read like normal HTML tags; (2) one system for whole layouts **and** small pieces (`<x-nav-link>`, `<x-button>`); (3) `@props` declares inputs + defaults like function parameters; (4) starter kits and modern packages use them.
 
 ## Useful commands
 

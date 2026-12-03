@@ -23,7 +23,7 @@ Detailed notes for finished lessons: see the [docs index](README.md).
 | 2 | Request lifecycle | `public/index.php` → `bootstrap/app.php` → middleware → routes → response | Trace one request, `/hello`, `/up` | ✅ |
 | 3 | Routes | Parameters, optional params, constraints, named routes, `route()`, groups, redirect, fallback | `/about`, `/cows/{slug}`, admin group, custom 404 | ✅ |
 | 4 | Controllers | `make:controller`, resource / invokable controllers, request injection | `CowController`, `HomeController`, `Admin\CowController` | ✅ |
-| 5 | Blade | Layouts (`@extends`/`@section`) vs components (`<x-layout>`), `@foreach`, `{{ }}` escaping | Site layout, navbar, footer, cow pages as real views | 🟡 |
+| 5 | Blade | Layouts (`@extends`/`@section`) vs components (`<x-layout>`), `@foreach`, `{{ }}` escaping | Site layout, navbar, footer, cow pages as real views | ✅ |
 | 6 | Frontend assets | Vite, Tailwind, `@vite` | Styled homepage | ⏳ |
 
 ## Module 2 — Database & Eloquent (the most important module)
